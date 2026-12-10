@@ -28,6 +28,10 @@ if(NOT DEFINED VULKAN_HEADERS_INSTALL_DIR)
   set(VULKAN_HEADERS_INSTALL_DIR "" CACHE PATH "Where to get the Vulkan headers")
 endif()
 
+if(VOLK_INSTALL)
+  include(GNUInstallDirs)
+endif()
+
 # -----------------------------------------------------
 # Static library
 
@@ -36,7 +40,7 @@ if(NOT VOLK_HEADERS_ONLY OR VOLK_INSTALL)
   add_library(volk::volk ALIAS volk)
   target_include_directories(volk PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>
-    $<INSTALL_INTERFACE:include>
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
   )
   if(VOLK_NAMESPACE)
     target_compile_definitions(volk PUBLIC VOLK_NAMESPACE)
@@ -57,7 +61,7 @@ add_library(volk_headers INTERFACE)
 add_library(volk::volk_headers ALIAS volk_headers)
 target_include_directories(volk_headers INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}>
-  $<INSTALL_INTERFACE:include>
+  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
 )
 if (NOT WIN32)
   target_link_libraries(volk_headers INTERFACE ${CMAKE_DL_LIBS})
@@ -101,7 +105,6 @@ endif()
 
 if(VOLK_INSTALL)
 
-  include(GNUInstallDirs)
   set(INSTALL_CONFIGDIR ${CMAKE_INSTALL_LIBDIR}/cmake/volk)
 
   # Install files
