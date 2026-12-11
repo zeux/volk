@@ -19,7 +19,7 @@
 #endif
 
 /* VOLK_GENERATE_VERSION_DEFINE */
-#define VOLK_HEADER_VERSION 370
+#define VOLK_HEADER_VERSION 371
 /* VOLK_GENERATE_VERSION_DEFINE */
 
 #ifndef VK_NO_PROTOTYPES
@@ -550,6 +550,12 @@ struct VolkInstanceTable
 #else
 	PFN_vkVoidFunction padding_41c66e6[2];
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+	PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV;
+	PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV;
+#else
+	PFN_vkVoidFunction padding_2f60a2cf[2];
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 	PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
 #else
@@ -2340,6 +2346,10 @@ extern PFN_vkCreateViSurfaceNN vkCreateViSurfaceNN;
 extern PFN_vkAcquireWinrtDisplayNV vkAcquireWinrtDisplayNV;
 extern PFN_vkGetWinrtDisplayNV vkGetWinrtDisplayNV;
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+extern PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV;
+extern PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV;
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 extern PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
 #endif /* defined(VK_NV_cooperative_matrix) */

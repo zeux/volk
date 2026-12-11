@@ -459,6 +459,10 @@ static void volkGenLoadInstance(void* context, PFN_vkVoidFunction (*load)(void*,
 	vkAcquireWinrtDisplayNV = (PFN_vkAcquireWinrtDisplayNV)load(context, "vkAcquireWinrtDisplayNV");
 	vkGetWinrtDisplayNV = (PFN_vkGetWinrtDisplayNV)load(context, "vkGetWinrtDisplayNV");
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+	vkGetApplicationDriverStateDataNV = (PFN_vkGetApplicationDriverStateDataNV)load(context, "vkGetApplicationDriverStateDataNV");
+	vkRestoreApplicationDriverStateNV = (PFN_vkRestoreApplicationDriverStateNV)load(context, "vkRestoreApplicationDriverStateNV");
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 	vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = (PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV)load(context, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV");
 #endif /* defined(VK_NV_cooperative_matrix) */
@@ -1829,6 +1833,10 @@ static void volkGenLoadInstanceTable(struct VolkInstanceTable* table, void* cont
 	table->vkAcquireWinrtDisplayNV = (PFN_vkAcquireWinrtDisplayNV)load(context, "vkAcquireWinrtDisplayNV");
 	table->vkGetWinrtDisplayNV = (PFN_vkGetWinrtDisplayNV)load(context, "vkGetWinrtDisplayNV");
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+	table->vkGetApplicationDriverStateDataNV = (PFN_vkGetApplicationDriverStateDataNV)load(context, "vkGetApplicationDriverStateDataNV");
+	table->vkRestoreApplicationDriverStateNV = (PFN_vkRestoreApplicationDriverStateNV)load(context, "vkRestoreApplicationDriverStateNV");
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 	table->vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = (PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV)load(context, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV");
 #endif /* defined(VK_NV_cooperative_matrix) */
@@ -4025,6 +4033,10 @@ PFN_vkGetDeviceCombinedImageSamplerIndexNVX vkGetDeviceCombinedImageSamplerIndex
 PFN_vkAcquireWinrtDisplayNV vkAcquireWinrtDisplayNV;
 PFN_vkGetWinrtDisplayNV vkGetWinrtDisplayNV;
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV;
+PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV;
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_clip_space_w_scaling)
 PFN_vkCmdSetViewportWScalingNV vkCmdSetViewportWScalingNV;
 #endif /* defined(VK_NV_clip_space_w_scaling) */
