@@ -27,7 +27,7 @@ pushd $SCRIPT_DIR/..
 
 reset_build
 pushd _build
-cmake -DCMAKE_INSTALL_PREFIX=../_installed -DVOLK_INSTALL=ON .. || exit 1
+cmake -DCMAKE_INSTALL_PREFIX="$SCRIPT_DIR/../_installed" -DCMAKE_INSTALL_INCLUDEDIR=volk-include -DVOLK_INSTALL=ON .. || exit 1
 cmake --build . --target install || exit 1
 popd
 
@@ -77,7 +77,7 @@ echo
 pushd test/cmake_using_installed_headers
 reset_build
 pushd _build
-cmake -DCMAKE_INSTALL_PREFIX=../../../_installed/lib/cmake .. || exit 1
+cmake -DCMAKE_PREFIX_PATH="$SCRIPT_DIR/../_installed" .. || exit 1
 cmake --build . || exit 1
 run_volk_test
 popd
